@@ -206,6 +206,36 @@ a{color:var(--blue)}
 @media(min-width:861px){body{padding-bottom:24px}.toast{bottom:16px}}
 @media(max-width:860px){.sw{grid-template-columns:minmax(0,1fr)}.swc{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:12px 14px;gap:8px 14px}.swc .swh{grid-column:1/-1}.swr{width:92px;height:92px}.swt{font-size:20px}.swm{display:contents}.swside{display:grid;gap:8px}.swm{justify-items:stretch}form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f.wide{grid-column:1/-1}form.add .pb{grid-column:1/-1}.nav{display:none}.bnav{display:flex}.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.heat{grid-template-columns:repeat(6,minmax(0,1fr))}.heat div{font-size:12px}.hero{grid-template-columns:minmax(0,1fr)}.dial{max-width:240px}.stats b{font-size:18px}li.tk{grid-template-columns:38px minmax(0,1fr) auto;row-gap:6px}li.tk .acts{grid-column:2/-1}.ib{width:42px;height:42px}.ctrl .btn{flex:1 1 auto}}
+
+/* first-million view */
+.gl{display:grid;gap:14px}
+.gh{background:var(--blue);color:#fff;border-radius:18px;padding:20px 20px 18px;display:grid;gap:12px}
+.gh .gtop{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.gh .gbig{font:700 clamp(32px,6vw,48px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.gh .gbig small{font-size:.45em;opacity:.8;font-weight:600}
+.gh .gph{font-size:14px;opacity:.9}
+.gh .bar{height:10px}
+.gk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.22);border-radius:12px;overflow:hidden}
+.gk div{background:var(--blueD);padding:10px 12px}.gk b{display:block;font-size:19px;font-weight:600;white-space:nowrap}.gk span{font-size:12.5px;opacity:.85}
+.gform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.wkw{overflow-x:auto}
+table.wk{width:100%;border-collapse:collapse;font-size:14px}
+.wk th{font-size:12.5px;color:var(--mute);font-weight:500;text-align:start;padding:6px 8px;border-bottom:1px solid var(--line)}
+.wk td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.wk tr.cur td{background:var(--card);font-weight:600}
+.wk .ok{color:var(--ok)}.wk .bad{color:var(--coral)}
+.gnow{border-inline-start:4px solid var(--coral);padding:10px 14px;background:var(--card);border-radius:10px;font-size:14px}
+.inc{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto 36px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.inc small{color:var(--mute)}.inc .ib{width:36px;height:36px}
+.rules{margin:0;padding-inline-start:20px;font-size:14px}.rules li{margin:3px 0}
+.panel details summary{font-weight:600;font-size:15px}
+.rv{display:grid;gap:10px}.rv label{font-size:13px;color:var(--mute)}
+.rv textarea{font:inherit;color:inherit;width:100%;min-height:58px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:15px;resize:vertical}
+.rv textarea:focus{border-color:var(--blue);outline:0}
+.mstrip{display:grid;gap:6px;width:100%;margin-top:12px;background:var(--blueD);color:#fff;border:0;border-radius:14px;padding:10px 14px;text-align:start}
+.mstrip span{font-size:13.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mstrip b{font-weight:600}
+@media(max-width:860px){.gform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gform .btn{grid-column:1/-1}}
+@media(max-width:600px){.gk{grid-template-columns:repeat(2,minmax(0,1fr))}.inc{grid-template-columns:5.6em minmax(0,1fr) auto 36px}}
 </style>
 <script>
 window.__errs=[];
@@ -233,6 +263,7 @@ window.addEventListener('error',function(e){__show((e.message||'error')+' @'+(e.
     <div><b id="sStreak">0</b><span>Day streak</span></div>
    </div>
    <div class="bar" style="margin-top:12px"><i id="dayBar" style="width:0"></i></div>
+   <button class="mstrip" data-v="goal" id="mstrip"><span><b id="msTxt">First million</b><span id="msDays"></span></span><div class="bar"><i id="msBar" style="width:0"></i></div></button>
   </div>
  </div>
 </header>
@@ -275,6 +306,46 @@ window.addEventListener('error',function(e){__show((e.message||'error')+' @'+(e.
    </div>
   </section>
 
+
+  <section class="view" id="v-goal" hidden>
+   <div class="gl">
+    <div class="gh">
+     <div class="gtop"><div><div class="gph" id="gPhase"></div><div class="gbig" id="gTot">0</div></div><div class="gph" id="gLeft"></div></div>
+     <div class="bar"><i id="gBar" style="width:0"></i></div>
+     <div class="gk" id="gKpi"></div>
+    </div>
+    <div class="gnow" id="gNow"></div>
+    <div class="panel">
+     <h3>Log income</h3><p class="s">Only money actually earned: commission on delivered orders, or dropshipping profit after ads, shipping and returns.</p>
+     <form class="gform" id="gForm" autocomplete="off">
+      <div class="f"><label for="gAmt">Amount (EGP)</label><input id="gAmt" type="number" min="1" step="1" inputmode="numeric" required placeholder="e.g. 12000"></div>
+      <div class="f"><label for="gSrc">Source</label><select id="gSrc"><option value="comm">Media buying commission</option><option value="eg">Dropshipping · Egypt</option><option value="ly">Dropshipping · Libya</option><option value="oth">Other</option></select></div>
+      <div class="f"><label for="gNote">Brand / note</label><input id="gNote" maxlength="60" list="tags" placeholder="e.g. brand name"></div>
+      <div class="f"><label for="gDate">Date</label><input id="gDate" type="date"></div>
+      <button class="btn pb" type="submit">Add</button>
+     </form>
+    </div>
+    <div class="grid2">
+     <div class="panel"><h3>Weekly targets</h3><p class="s">Cumulative income against the plan. If you finish a week below target, do what the last column says.</p><div class="wkw"><table class="wk"><thead><tr><th>Week</th><th>Target</th><th>Plan total</th><th>Your total</th><th>If you miss it</th></tr></thead><tbody id="gWeeks"></tbody></table></div></div>
+     <div class="panel"><h3>By engine</h3><p class="s">Commission funds it, dropshipping multiplies it</p><div id="gSrcs"></div>
+      <h3 style="margin-top:14px">This week's million tasks</h3><p class="s">Tagged Million, so they get timers in Tasks too</p>
+      <form class="row" id="gtForm" autocomplete="off"><input id="gtIn" maxlength="140" placeholder="Add a task for the goal" style="flex:1 1 200px"><button class="btn pb" type="submit">Add</button></form>
+      <ul id="gTasks" style="margin:0"></ul>
+      <button class="btn sb" id="gSeed" hidden>Add the week 1 plan as tasks</button>
+     </div>
+    </div>
+    <div class="panel rv"><h3>Weekly review · <span id="rvWk"></span></h3><p class="s" style="margin:0">Every Saturday, 15 minutes. Saved per week and synced.</p><div id="rvQs"></div></div>
+    <div class="panel"><h3>The rules</h3><p class="s">The 20% that brings the 80%</p>
+     <details open><summary>Where your time goes</summary><ol class="rules"><li>Closing brands and better deals</li><li>Scaling and creative decisions on the accounts that pay the most commission</li><li>Testing dropshipping products and scaling the winners</li><li>Chasing collections: late money is a late goal</li></ol><p class="note" style="margin-top:8px">Cut or hand off: long manual reports, unpaid store tweaks, confirming orders yourself, meetings with no decision, scrolling.</p></details>
+     <details><summary>Picking a brand</summary><ul class="rules"><li>Advertising and selling now, or can reach 1.5M EGP delivered sales a month</li><li>Stock can handle double the current sales</li><li>Margin allows a higher cost per order while scaling</li><li>Delivery rate 65%+ or a solid order-confirmation team</li><li>Owner will raise the budget fast when numbers are good</li><li>Product in demand this season: winter, gifts, Ramadan prep</li></ul></details>
+     <details><summary>The deal</summary><ul class="rules"><li>Tiered: 7% up to a set sales level, 9–10% above it</li><li>Or a small fixed monthly fee plus the percentage</li><li>Paid weekly or every 15 days, never end of month</li><li>Written agreement + access to shipping and delivery reports</li><li>Max 4–5 brands at once; no brand over 40% of your income</li></ul></details>
+     <details><summary>Dropshipping with the 150k</summary><ul class="rules"><li>30k reserve, never touched · 45k testing (8–10 products × 4–5k) · 75k scaling winners only</li><li>Profit per order = price − product − shipping − ad cost per delivered order − returns</li><li>Spent 2× the target cost per order with no orders → kill it</li><li>3 days under target cost and 65%+ delivery → scale 20–30% a day</li><li>Libya: reliable shipping and collection partner first; know the collection cycle in days before the first ad</li><li>Someone else confirms orders by phone</li></ul></details>
+     <details><summary>Your day</summary><ul class="rules"><li>Block 1 · morning · 90 min: numbers and ad decisions on every account</li><li>Block 2 · 90 min: December outreach and brand calls; January dropshipping products</li><li>Block 3 · evening · 60 min: creatives, briefs, collections</li><li>One light day a week: the review plus rest</li><li>7 hours of sleep, fixed</li></ul></details>
+     <p class="note" style="margin:6px 0 0"><a href="https://claude.ai/artifact/GFaZFLTVSLYZNJHKDzGRiB" target="_blank" rel="noopener">Open the full blueprint</a></p>
+    </div>
+    <div class="panel"><h3>Income log</h3><div id="gLog"></div></div>
+   </div>
+  </section>
   <section class="view" id="v-set" hidden>
    <p class="lead">Sync between laptop and phone, and backups.</p>
    <div class="set">
@@ -346,6 +417,7 @@ if(!S||!Array.isArray(S.tasks))S=sample();
 S.log=S.log||[];S.del=S.del||{};
 if(!S.sample)S.log=S.log.filter(l=>l.id!=='l1'&&l.id!=='l2');
 S.aa=S.aa||{};
+S.goal=S.goal||{inc:[],rev:{},del:{}};S.goal.inc=S.goal.inc||[];S.goal.rev=S.goal.rev||{};S.goal.del=S.goal.del||{};
 if(S.name==='إبراهيم')S.name='Ebrahim';
 for(const t of S.tasks)if(!t.area){t.area=guessArea(t)}
 if(!S.m4){for(const t of S.tasks)if(t.area==='work'&&guessArea(t)==='skills'){t.area='skills';t.u=Date.now()}for(const l of S.log)if(l.area==='work'&&guessArea(l)==='skills')l.area='skills';S.m4=1}
@@ -377,9 +449,16 @@ function normalize(){
  const seen=new Set();S.log=S.log.filter(l=>!seen.has(l.id)&&seen.add(l.id)).sort((a,b)=>a.s-b.s);
  if(S.log.length>20000)S.log=S.log.slice(-20000);
 }
+function mergeGoal(G){
+ S.goal=S.goal||{inc:[],rev:{},del:{}};if(!G)return;const a=S.goal;
+ const del={...(G.del||{})};for(const k in a.del||{})del[k]=Math.max(del[k]||0,a.del[k]);
+ const m=new Map();for(const x of (G.inc||[]))m.set(x.id,x);for(const x of a.inc||[]){const o=m.get(x.id);if(!o||(x.u||0)>=(o.u||0))m.set(x.id,x)}
+ a.inc=[...m.values()].filter(x=>!del[x.id]);a.del=del;
+ const rv={...(G.rev||{})};for(const k in a.rev||{})if(!rv[k]||(a.rev[k].u||0)>=(rv[k].u||0))rv[k]=a.rev[k];a.rev=rv;
+}
 function merge(R){
  if(!R||!Array.isArray(R.tasks))return;
- if(S.sample){S={...R,sample:false};S.log=S.log||[];S.del=S.del||{};return}
+ if(S.sample){const g=S.goal;S={...R,sample:false};S.log=S.log||[];S.del=S.del||{};S.goal=R.goal||{inc:[],rev:{},del:{}};mergeGoal(g);return}
  const del={...(R.del||{})};for(const k in S.del)del[k]=Math.max(del[k]||0,S.del[k]);
  const map=new Map();for(const t of R.tasks)map.set(t.id,t);
  for(const t of S.tasks){const o=map.get(t.id);if(!o||(t.u||0)>=(o.u||0))map.set(t.id,t)}
@@ -389,18 +468,19 @@ function merge(R){
  S.del=del;
  {const ra=R.aa||{};S.aa=S.aa||{};for(const k in ra)if(!S.aa[k]||(ra[k].u||0)>(S.aa[k].u||0))S.aa[k]=ra[k]}
  if((R.nu||0)>(S.nu||0)){S.name=R.name;S.nu=R.nu}
+ mergeGoal(R.goal);
  normalize();
 }
 async function pull(){
  if(!cfg.token||!cfg.gist||syncing)return;syncing=true;
- try{const R=await readGist();const before=JSON.stringify(S.tasks)+S.log.length+JSON.stringify(S.aa);merge(R);persist();lastPull=now();
-  const changed=before!==JSON.stringify(S.tasks)+S.log.length+JSON.stringify(S.aa);if(changed)render();
+ try{const R=await readGist();const before=JSON.stringify(S.tasks)+S.log.length+JSON.stringify(S.aa)+JSON.stringify(S.goal);merge(R);persist();lastPull=now();
+  const changed=before!==JSON.stringify(S.tasks)+S.log.length+JSON.stringify(S.aa)+JSON.stringify(S.goal);if(changed)render();
   if(!R||JSON.stringify(stripLocal(S))!==JSON.stringify(stripLocal(R))){await pushNow()}
   setSync('on','Synced · '+hm(now()))}
  catch(e){setSync('err',String(e.message)==='401'?'Token not working':'Offline · saved here')}
  finally{syncing=false}
 }
-const stripLocal=x=>({tasks:x.tasks,log:x.log,del:x.del,aa:x.aa,name:x.name,nu:x.nu});
+const stripLocal=x=>({tasks:x.tasks,log:x.log,del:x.del,aa:x.aa,name:x.name,nu:x.nu,goal:x.goal});
 async function pushNow(){await api('/gists/'+cfg.gist,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:JSON.stringify(stripLocal(S))}}})})}
 async function push(){if(!cfg.token||!cfg.gist)return;if(syncing){pushT=setTimeout(push,1200);return}syncing=true;
  try{const R=await readGist();merge(R);persist();await pushNow();setSync('on','Synced · '+hm(now()));render()}
@@ -409,7 +489,7 @@ async function connect(token){
  cfg.token=token;setSync('','Connecting...');
  try{
   let gid=null;for(let p=1;p<=5&&!gid;p++){const list=await api('/gists?per_page=100&page='+p);if(!list.length)break;const g=list.find(g=>g.files&&g.files[FILE]);if(g)gid=g.id}
-  if(!gid){if(S.sample){S={v:2,tasks:[],log:[],del:{},aa:{},name:S.name||'Ebrahim',nu:0}}
+  if(!gid){if(S.sample){S={v:2,tasks:[],log:[],del:{},aa:{},name:S.name||'Ebrahim',nu:0,goal:S.goal}}
    const g=await api('/gists',{method:'POST',body:JSON.stringify({description:'Focus app - sync data',public:false,files:{[FILE]:{content:JSON.stringify(stripLocal(S))}}})});gid=g.id}
   cfg.gist=gid;saveCfg();await pull();toast('Connected! Every linked device now shares the same tasks',null);confetti();render();
  }catch(e){cfg={};saveCfg();setSync('err',e.message==='401'?'Wrong token':'Could not connect');toast(e.message==='401'?'Wrong token, or it lacks the gist scope':'Could not connect, try again',null)}
@@ -446,9 +526,9 @@ function streak(byDay){let n=0,d=dstart(now());if(!byDay[dkey(d)])d-=D;while(byD
 
 /* ---------- render ---------- */
 const ic={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>',edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>',ck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
- tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',days:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'};
-const VIEWS=[['tasks','Tasks'],['days','Days'],['stats','Insights'],['set','Settings']];
-const TITLES={tasks:'Today',days:'Your days',stats:'Insights',set:'Settings'};
+ tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',days:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',goal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'};
+const VIEWS=[['tasks','Tasks'],['goal','Million'],['days','Days'],['stats','Insights'],['set','Settings']];
+const TITLES={goal:'First million',tasks:'Today',days:'Your days',stats:'Insights',set:'Settings'};
 $('nav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}">${ic[k]}${l}</button>`).join('');
 $('bnav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}">${ic[k]}<span>${l}</span></button>`).join('');
 const C=2*Math.PI*44;
@@ -539,7 +619,7 @@ function render(){
  $('heroBox').hidden=view!=='tasks';$('htitle').textContent=TITLES[view];
  $('hello').textContent=greet()+' · '+arDay(now());
  $('sample').hidden=!S.sample;
- if(view==='tasks'){renderSW();renderTasks()}else if(view==='days')renderDays();else if(view==='stats')renderStats();else renderSet();
+ renderStrip();if(view==='tasks'){renderSW();renderTasks()}else if(view==='goal')renderGoal();else if(view==='days')renderDays();else if(view==='stats')renderStats();else renderSet();
  tick();
 }
 function tick(){
@@ -547,7 +627,7 @@ function tick(){
   if(t){const ms=el(t),est=(t.est||0)*M,over=est&&ms>est;te.textContent=fmt(ms);ss.textContent=est?(over?'+'+fH(ms-est)+' over':fH(est-ms)+' left'):'';rg.style.strokeDashoffset=est?C*(1-Math.min(1,ms/est)):C*(1-(ms/M%60)/60);rg.classList.toggle('over',!!over)}else{te.textContent='00:00';ss.textContent='';rg.style.strokeDashoffset=C}
   if(at&&t&&t.run)at.textContent='Today '+fH(areaToday(k))}
  for(const t of S.tasks)if(t.run){const est=(t.est||0)*M;if(est&&el(t)>est&&!t.alerted){t.alerted=true;beep();toast('Time is up for "'+t.t.slice(0,30)+'"',null)}}
- if(view==='tasks')for(const t of S.tasks)if(t.run){const n=document.querySelector(`[data-tm="${t.id}"]`);if(!n)continue;const ms=el(t),est=(t.est||0)*M;n.textContent=fmt(ms);n.classList.toggle('over',!!(est&&ms>est));const b=document.querySelector(`[data-bar="${t.id}"]`);if(b){b.style.width=Math.min(100,ms/est*100)+'%';b.classList.toggle('over',ms>est)}}
+ if(view==='tasks'||view==='goal')for(const t of S.tasks)if(t.run){const n=document.querySelector(`[data-tm="${t.id}"]`);if(!n)continue;const ms=el(t),est=(t.est||0)*M;n.textContent=fmt(ms);n.classList.toggle('over',!!(est&&ms>est));const b=document.querySelector(`[data-bar="${t.id}"]`);if(b){b.style.width=Math.min(100,ms/est*100)+'%';b.classList.toggle('over',ms>est)}}
  const n=now(),td=dkey(n),L=segs();let foc=0;for(const x of L){const s=Math.max(x.s,dstart(n));if(x.e>s)foc+=x.e-s}
  const open=S.tasks.filter(t=>!t.done),dn=S.tasks.filter(t=>t.done&&t.doneAt&&dkey(t.doneAt)===td).length;
  $('sFocus').textContent=fH(foc);$('sDone').textContent=dn+'/'+(dn+open.length);$('sLeft').textContent=fH(open.reduce((s,t)=>s+Math.max(0,(t.est||0)*M-el(t)),0));
@@ -557,12 +637,57 @@ function tick(){
  const rs=S.tasks.filter(t=>t.run);document.title=rs.length?rs.map(t=>fmt(el(t))).join(' · ')+' · Focus':'Focus';
 }
 
+
+/* ---------- first million ---------- */
+const GOAL=1000000,GSTART=new Date(2026,11,1).getTime(),GEND=new Date(2027,1,1).getTime();
+const WEEKS=[['Dec 1–7',[2026,11,1],[2026,11,8],30000,'Double your outreach next week'],['Dec 8–14',[2026,11,8],[2026,11,15],50000,'Take deals with a bigger fixed fee so cash comes faster'],['Dec 15–21',[2026,11,15],[2026,11,22],90000,'All your time on your two biggest brands'],['Dec 22–31',[2026,11,22],[2027,0,1],130000,'Start dropshipping with what you have, same split'],['Jan 1–7',[2027,0,1],[2027,0,8],100000,'One winning product is enough: scale it instead of new tests'],['Jan 8–14',[2027,0,8],[2027,0,15],160000,'Stop anything new; everything goes to scaling'],['Jan 15–21',[2027,0,15],[2027,0,22],200000,'Same, and raise budget on winners only'],['Jan 22–31',[2027,0,22],[2027,1,1],240000,'Full review and plan the next stage']].map(([l,a,b,t,f],i)=>({i,l,s:new Date(...a).getTime(),e:new Date(...b).getTime(),t,f}));
+{let c=0;for(const w of WEEKS){c+=w.t;w.cum=c}}
+const PHASES=[[GSTART,new Date(2026,11,15).getTime(),'Phase 1 · Launch: close 3 new brands'],[new Date(2026,11,15).getTime(),new Date(2027,0,1).getTime(),'Phase 2 · Collect: scale brands, reach 150k in hand'],[new Date(2027,0,1).getTime(),new Date(2027,0,8).getTime(),'Phase 3 · Test dropshipping in Egypt and Libya'],[new Date(2027,0,8).getTime(),GEND,'Phase 4 · Scale the winners to the million']];
+const SRC={comm:['Commission','#2445ff'],eg:['Dropship · Egypt','#0fae74'],ly:['Dropship · Libya','#ff7a1a'],oth:['Other','#8b3dff']};
+const W1=['Set your standard deal: tiered %, fixed fee, weekly payment','One-page offer with 2–3 past results in numbers','List 100 brands advertising now, filter to 30','20 outreach messages today','Daily tracking sheet: delivered sales and commission per brand','30 min: dropshipping products, suppliers, Libya shipping','Fix study times so the work blocks never clash'];
+const egp=n=>Math.round(n).toLocaleString('en-US');
+const kE=n=>n>=1e6?(n/1e6).toFixed(n%1e6?2:0)+'M':n>=1000?Math.round(n/1000)+'k':String(Math.round(n));
+const pdate=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12).getTime()};
+const gTotal=(to)=>S.goal.inc.reduce((a,x)=>a+(to==null||pdate(x.d)<to?x.amt:0),0);
+const curWeek=()=>{const n=now();return WEEKS.find(w=>n>=w.s&&n<w.e)||(n<GSTART?WEEKS[0]:WEEKS[WEEKS.length-1])};
+const daysLeft=()=>Math.max(0,Math.ceil((GEND-now())/D));
+const RQ=['Income this week vs the target?','Which 20% brought most of the result?','What wasted time without money?','Biggest obstacle for next week?','Top 3 for next week (3, no more)'];
+const MT='Million';
+function renderStrip(){const t=gTotal();$('msTxt').textContent='First million · '+egp(t)+' / 1,000,000 EGP';$('msDays').textContent=daysLeft()+' days left';$('msBar').style.width=Math.min(100,t/GOAL*100)+'%'}
+function renderGoal(){
+ const n=now(),tot=gTotal(),left=Math.max(0,GOAL-tot),dl=daysLeft(),w=curWeek();
+ const ph=PHASES.find(p=>n>=p[0]&&n<p[1]);
+ $('gPhase').textContent=ph?ph[2]:(n<GSTART?'Starts 1 December':'Deadline reached');
+ $('gTot').innerHTML=egp(tot)+' <small>/ 1,000,000 EGP</small>';
+ $('gLeft').textContent=dl+' days left · 31 Jan 2027';
+ $('gBar').style.width=Math.min(100,tot/GOAL*100)+'%';
+ const wk=gTotal(w.e)-gTotal(w.s),need=dl?left/dl:left;
+ $('gKpi').innerHTML=[[egp(left),'still to go'],[egp(need),'needed per day from now'],[egp(wk)+' / '+kE(w.t),'this week ('+w.l+')'],[Math.round(tot/GOAL*100)+'%','of the million']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ const behind=tot<w.cum-w.t+(w.t*Math.max(0,Math.min(1,(n-w.s)/(w.e-w.s))));
+ $('gNow').innerHTML=`<b>This week:</b> reach ${egp(w.cum)} total (${egp(w.t)} this week). `+(behind?`You are behind the pace. If the week closes below target: <b>${esc(w.f)}</b>.`:`On pace. Keep the 20% first.`);
+ const nw=dkey(n);
+ $('gWeeks').innerHTML=WEEKS.map(x=>{const past=n>=x.e,cur=x===w,mine=gTotal(x.e);const st=past||cur?(mine>=x.cum?'ok':(past?'bad':'')):'';
+  return `<tr class="${cur?'cur':''}"><td>${x.l}</td><td>${kE(x.t)}</td><td>${kE(x.cum)}</td><td class="${st}">${past||cur?kE(mine)+(past?(mine>=x.cum?' ✓':' ✗'):''):'—'}</td><td style="white-space:normal;min-width:180px">${esc(x.f)}</td></tr>`}).join('');
+ const by={};for(const x of S.goal.inc)by[x.src]=(by[x.src]||0)+x.amt;const bmx=Math.max(1,...Object.values(by));
+ $('gSrcs').innerHTML=Object.entries(SRC).map(([k,[nm,c]])=>`<div class="hb"><span><span class="adot" style="background:${c}"></span> ${nm}</span><div class="t"><i style="width:${(by[k]||0)/bmx*100}%;background:${c}"></i></div><b>${kE(by[k]||0)}</b></div>`).join('');
+ const mt=S.tasks.filter(t=>(t.tag||'')===MT&&(!t.done||(t.doneAt&&t.doneAt>=w.s)));
+ $('gTasks').innerHTML=mt.length?sorted().filter(t=>mt.includes(t)).map(row).join(''):'<li><div class="empty" style="padding:16px">No goal tasks yet</div></li>';
+ $('gSeed').hidden=!(w.i===0&&!S.tasks.some(t=>t.tag===MT));
+ $('rvWk').textContent=w.l;
+ const r=(S.goal.rev[w.l]||{}).a||[];const act=document.activeElement;
+ if(!act||!act.closest||!act.closest('#rvQs'))$('rvQs').innerHTML=RQ.map((q,i)=>`<div class="f"><label for="rq${i}">${i+1}. ${q}</label><textarea id="rq${i}" data-rq="${i}">${esc(r[i]||'')}</textarea></div>`).join('');
+ const L=S.goal.inc.slice().sort((a,b)=>b.d.localeCompare(a.d)||(b.u||0)-(a.u||0));
+ $('gLog').innerHTML=L.length?L.map(x=>`<div class="inc" data-gid="${esc(x.id)}"><span>${esc(new Date(pdate(x.d)).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}</span><span><span class="adot" style="background:${(SRC[x.src]||SRC.oth)[1]}"></span> ${(SRC[x.src]||SRC.oth)[0]}${x.note?' <small>· '+esc(x.note)+'</small>':''}</span><b>${egp(x.amt)}</b><button class="ib ghost" data-ga="del" aria-label="Delete entry">${ic.del}</button></div>`).join(''):'<div class="empty" style="padding:20px">Log your first income above</div>';
+ if(!$('gDate').value)$('gDate').value=nw;
+}
+function addGoalTask(t,pri){if(S.sample)clearSample(true);const x={id:uid(),t,area:'work',tag:MT,est:30,pri:pri||3,done:false,doneAt:null,spent:0,run:null,c:now(),u:now()};S.tasks.push(x);if(!activeOf('work'))setActive(x.id);return x}
+
 /* ---------- events ---------- */
 $('form').onsubmit=e=>{e.preventDefault();const t=$('fT').value.trim();if(!t)return;const v={t,area:$('fArea').value,tag:$('fTag').value.trim(),est:Math.max(0,parseInt($('fEst').value)||0),pri:+$('fPr').value};
  if(S.sample)clearSample(true);
  if(editId){const x=get(editId);if(x){Object.assign(x,v);touch(x)}cancelEdit()}else{const n={id:uid(),...v,done:false,doneAt:null,spent:0,run:null,c:now(),u:now()};S.tasks.push(n);if(!activeOf(n.area)||activeOf(n.area).id===n.id)setActive(n.id);$('fT').value='';$('fT').focus()}
  commit()};
-function clearSample(silent){const prev=JSON.stringify(S);S={v:2,tasks:[],log:[],del:{},aa:{},name:S.name,nu:S.nu||0};if(!silent){commit();toast('Examples cleared. Let us go',()=>{S=JSON.parse(prev);commit()})}}
+function clearSample(silent){const prev=JSON.stringify(S);S={v:2,tasks:[],log:[],del:{},aa:{},name:S.name,nu:S.nu||0,goal:S.goal};if(!silent){commit();toast('Examples cleared. Let us go',()=>{S=JSON.parse(prev);commit()})}}
 $('clearSample').onclick=()=>clearSample(false);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
 $('ftabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;for(const x of $('ftabs').children)x.setAttribute('aria-pressed',x===b);render()};
@@ -575,6 +700,14 @@ $('sw').onclick=e=>{const b=e.target.closest('[data-sw]');if(!b)return;const k=b
 $('atabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;area=b.dataset.a;for(const x of $('atabs').children)x.setAttribute('aria-pressed',x===b);if(area!=='all'&&!editId)$('fArea').value=area;render()};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b||!b.closest('li.tk'))return;const id=b.closest('li').dataset.id,a=b.dataset.a;
  if(a==='ck'){const t=get(id);setDone(id,!t.done)}else if(a==='play')toggle(id);else if(a==='edit')edit(id);else if(a==='del')del(id);else if(a==='focus'){setActive(id);commit();if(innerWidth<861)scrollTo({top:0,behavior:'smooth'})}};
+
+$('gForm').onsubmit=e=>{e.preventDefault();const amt=Math.round(+$('gAmt').value);if(!(amt>0))return;const x={id:uid(),amt,src:$('gSrc').value,note:$('gNote').value.trim(),d:$('gDate').value||dkey(now()),u:now()};S.goal.inc.push(x);$('gAmt').value='';$('gNote').value='';commit();if(gTotal()>=GOAL)confetti();toast('+'+egp(amt)+' EGP logged',()=>{S.goal.inc=S.goal.inc.filter(y=>y.id!==x.id);S.goal.del[x.id]=now();commit()})};
+$('gLog').onclick=e=>{const b=e.target.closest('[data-ga]');if(!b)return;const id=b.closest('[data-gid]').dataset.gid;const x=S.goal.inc.find(y=>y.id===id);if(!x)return;S.goal.inc=S.goal.inc.filter(y=>y.id!==id);S.goal.del[id]=now();commit();toast('Entry deleted',()=>{delete S.goal.del[id];x.u=now();S.goal.inc.push(x);commit()})};
+$('gtForm').onsubmit=e=>{e.preventDefault();const t=$('gtIn').value.trim();if(!t)return;addGoalTask(t,3);$('gtIn').value='';commit()};
+$('gSeed').onclick=()=>{W1.forEach((t,i)=>addGoalTask(t,i<4?3:2));commit();toast('Week 1 plan added to Tasks',null)};
+$('gTasks').onclick=e=>{const b=e.target.closest('button');if(!b||!b.closest('li.tk'))return;const id=b.closest('li').dataset.id,a=b.dataset.a;
+ if(a==='ck'){const t=get(id);setDone(id,!t.done)}else if(a==='play')toggle(id);else if(a==='edit')edit(id);else if(a==='del')del(id);else if(a==='focus'){setActive(id);commit()}};
+{let rvT=null;$('rvQs').addEventListener('input',e=>{const ta=e.target.closest('[data-rq]');if(!ta)return;const w=curWeek().l;const r=S.goal.rev[w]=S.goal.rev[w]||{a:[]};r.a=r.a||[];r.a[+ta.dataset.rq]=ta.value;r.u=now();persist();clearTimeout(rvT);rvT=setTimeout(save,1200)})}
 $('tundo').onclick=()=>{if(undo){undo();undo=null}$('toast').classList.remove('on')};
 $('syncPill').onclick=()=>{if(cfg.token)pull();else go('set')};
 $('connect').onclick=()=>{const t=$('tok').value.trim();if(t.length<20){toast('Paste the whole token',null);return}$('tok').value='';connect(t)};
@@ -584,7 +717,7 @@ $('nmSave').onclick=()=>{S.name=$('nm').value.trim()||'Ebrahim';S.nu=now();commi
 function dl(name,text,type){try{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('File downloaded',null)}catch(e){toast('Could not download the file',null)}}
 $('csv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=[['Date','From','To','Task','Section','Tag','Minutes']].concat(segs().sort((a,b)=>a.s-b.s).map(x=>[dkey(x.s),hm(x.s),hm(x.e),x.t,AN[x.area||'work'],x.tag,((x.e-x.s)/M).toFixed(1)]));dl('focus-log-'+dkey(now())+'.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')};
 $('bak').onclick=()=>dl('focus-backup-'+dkey(now())+'.json',JSON.stringify(S),'application/json');
-$('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(tx=>{const d=JSON.parse(tx);if(!d||!Array.isArray(d.tasks))throw 0;const prev=JSON.stringify(S);if(S.sample)S={tasks:[],log:[],del:{}};merge({...d,del:d.del||{},log:d.log||[]});S.sample=false;commit();toast('Backup restored',()=>{S=JSON.parse(prev);commit()})}).catch(()=>toast('That file is not a valid backup',null));e.target.value=''};
+$('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(tx=>{const d=JSON.parse(tx);if(!d||!Array.isArray(d.tasks))throw 0;const prev=JSON.stringify(S);if(S.sample)S={tasks:[],log:[],del:{},goal:S.goal};merge({...d,del:d.del||{},log:d.log||[]});S.sample=false;commit();toast('Backup restored',()=>{S=JSON.parse(prev);commit()})}).catch(()=>toast('That file is not a valid backup',null));e.target.value=''};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editId)cancelEdit();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();if(now()-lastPull>3000)pull()}});
 addEventListener('focus',()=>{if(now()-lastPull>3000)pull()});
