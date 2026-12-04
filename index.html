@@ -73,7 +73,7 @@ h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(30px,4.4vw,44px)
 .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
 .bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .4s}
 .view[hidden]{display:none}
-.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .swc{background:var(--bg);color:var(--ink);border-radius:20px;padding:16px;display:grid;gap:10px;position:relative;box-shadow:0 10px 30px rgba(5,10,60,.18);border:2px solid transparent;transition:border-color .3s}
 .swc.on{border-color:var(--c)}
 .swh{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -280,12 +280,12 @@ window.addEventListener('error',function(e){__show((e.message||'error')+' @'+(e.
     <div class="f"><label for="fFrom">From</label><input id="fFrom" type="time"></div>
     <div class="f"><label for="fTo">To</label><input id="fTo" type="time"></div>
     <div class="f"><label for="fEst">Estimate (min)</label><input id="fEst" type="number" min="0" max="900" step="5" value="30" inputmode="numeric"></div>
-    <div class="f"><label for="fArea">Section</label><select id="fArea"><option value="study">Study</option><option value="skills">Courses & Skills</option><option value="self">Mindset & Growth</option><option value="work" selected>Work</option></select></div>
+    <div class="f"><label for="fArea">Section</label><select id="fArea"><option value="study">Study</option><option value="skills">Courses & Skills</option><option value="self">Mindset & Growth</option><option value="work" selected>Work</option><option value="worship">Worship</option></select></div>
     <div class="f"><label for="fPr">Priority</label><select id="fPr"><option value="3">High</option><option value="2" selected>Medium</option><option value="1">Low</option></select></div>
     <button class="btn pb" id="fBtn" type="submit" style="align-self:end">Add</button>
    </form>
    <div class="bar2">
-    <div class="tabs" role="group" aria-label="Section" id="atabs"><button data-a="all" aria-pressed="true">All</button><button data-a="study" aria-pressed="false">Study</button><button data-a="skills" aria-pressed="false">Courses</button><button data-a="self" aria-pressed="false">Mindset</button><button data-a="work" aria-pressed="false">Work</button></div>
+    <div class="tabs" role="group" aria-label="Section" id="atabs"><button data-a="all" aria-pressed="true">All</button><button data-a="study" aria-pressed="false">Study</button><button data-a="skills" aria-pressed="false">Courses</button><button data-a="self" aria-pressed="false">Mindset</button><button data-a="work" aria-pressed="false">Work</button><button data-a="worship" aria-pressed="false">Worship</button></div>
     <div class="tabs" role="group" aria-label="Filter" id="ftabs">
      <button data-f="open" aria-pressed="true">Up next</button><button data-f="today" aria-pressed="false">Done today</button><button data-f="all" aria-pressed="false">All</button>
     </div>
@@ -304,8 +304,8 @@ window.addEventListener('error',function(e){__show((e.message||'error')+' @'+(e.
     <div class="tabs" role="group" aria-label="Range" id="rtabs"><button data-r="7" aria-pressed="true">7 days</button><button data-r="30" aria-pressed="false">30 days</button></div></div>
    <div class="kpis" id="kpis"></div>
    <div class="grid2">
-    <div class="panel"><h3>Focus hours per day</h3><p class="s" id="colsSub"></p><div class="cols" id="cols"></div><div class="xl" id="xl"></div><div class="legend"><span><span class="adot" style="background:#2445ff"></span>Study</span><span><span class="adot" style="background:#8b3dff"></span>Courses & Skills</span><span><span class="adot" style="background:#0fae74"></span>Mindset & Growth</span><span><span class="adot" style="background:#ff7a1a"></span>Work</span></div></div>
-    <div class="panel"><h3>By section</h3><p class="s">Study · Courses · Mindset · Work</p><div id="byArea"></div><h3 style="margin-top:18px">By tag</h3><p class="s">Brands and tags</p><div id="byTag"></div></div>
+    <div class="panel"><h3>Focus hours per day</h3><p class="s" id="colsSub"></p><div class="cols" id="cols"></div><div class="xl" id="xl"></div><div class="legend"><span><span class="adot" style="background:#2445ff"></span>Study</span><span><span class="adot" style="background:#8b3dff"></span>Courses & Skills</span><span><span class="adot" style="background:#0fae74"></span>Mindset & Growth</span><span><span class="adot" style="background:#ff7a1a"></span>Work</span><span><span class="adot" style="background:#0891b2"></span>Worship</span></div></div>
+    <div class="panel"><h3>By section</h3><p class="s">Study · Courses · Mindset · Work · Worship</p><div id="byArea"></div><h3 style="margin-top:18px">By tag</h3><p class="s">Brands and tags</p><div id="byTag"></div></div>
     <div class="panel"><h3>Your best hours</h3><p class="s">Each square is an hour of the day; darker means more focus</p><div class="heat" id="heat"></div></div>
     <div class="panel"><h3>Insights</h3><p class="s">From your numbers</p><ul class="ins" id="ins"></ul></div>
    </div>
@@ -387,9 +387,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='ebr-tasks-v2',OLD='ebr-tasks-v1',CFG='ebr-tasks-cfg';
 const M=60000,H=3600000,D=86400000;
-const AREAS=[['study','Study','#2445ff'],['skills','Courses & Skills','#8b3dff'],['self','Mindset & Growth','#0fae74'],['work','Work','#ff7a1a']];
+const AREAS=[['study','Study','#2445ff'],['skills','Courses & Skills','#8b3dff'],['self','Mindset & Growth','#0fae74'],['work','Work','#ff7a1a'],['worship','Worship','#0891b2']];
 const AN=Object.fromEntries(AREAS.map(a=>[a[0],a[1]])),AC=Object.fromEntries(AREAS.map(a=>[a[0],a[2]]));
-const guessArea=(x)=>{const z=(x.tag||'')+' '+(x.t||'');return /course|كورس|skill|udemy|coursera|class|tutorial|certif/i.test(z)?'skills':/دراس|فارما|مذاكر|محاضر|امتحان|كلية|study|lecture|exam|pharm/i.test(z)?'study':/قراء|كتاب|تأمل|جورنال|رياض|مايند|تطوير|read|book|journal|meditat|mindset|gym|workout/i.test(z)?'self':'work'};
+const guessArea=(x)=>{const z=(x.tag||'')+' '+(x.t||'');return /قرآن|القران|قران|quran|صلا|prayer|أذكار|اذكار|azkar|ورد|عبادة|تهجد|قيام|worship|dua|دعاء/i.test(z)?'worship':/course|كورس|skill|udemy|coursera|class|tutorial|certif/i.test(z)?'skills':/دراس|فارما|مذاكر|محاضر|امتحان|كلية|study|lecture|exam|pharm/i.test(z)?'study':/قراء|كتاب|تأمل|جورنال|رياض|مايند|تطوير|read|book|journal|meditat|mindset|gym|workout/i.test(z)?'self':'work'};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const now=()=>Date.now();
 const dkey=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -426,6 +426,7 @@ S.goal=S.goal||{inc:[],rev:{},del:{}};S.goal.inc=S.goal.inc||[];S.goal.rev=S.goa
 if(S.name==='إبراهيم')S.name='Ebrahim';
 for(const t of S.tasks)if(!t.area){t.area=guessArea(t)}
 if(!S.m4){for(const t of S.tasks)if(t.area==='work'&&guessArea(t)==='skills'){t.area='skills';t.u=Date.now()}for(const l of S.log)if(l.area==='work'&&guessArea(l)==='skills')l.area='skills';S.m4=1}
+if(!S.m5){const isW=x=>guessArea(x)==='worship';for(const t of S.tasks)if(t.area!=='worship'&&isW(t)){t.area='worship';t.u=Date.now()}for(const l of S.log)if(l.area!=='worship'&&isW(l))l.area='worship';S.m5=1}
 {const tm=new Map(S.tasks.map(t=>[t.id,t.area]));for(const l of S.log)if(!l.area)l.area=tm.get(l.tid)||guessArea(l)}
 if(S.active&&!Object.keys(S.aa).length){const t=S.tasks.find(x=>x.id===S.active);if(t)S.aa[t.area]={id:t.id,u:S.au||0}}
 let area='all';
@@ -572,7 +573,7 @@ function renderDays(){
 }
 function renderStats(){
  const n=now(),t0=dstart(n),from=t0-(range-1)*D,by=splitByDay(segs());
- const days=[];for(let i=0;i<range;i++){const d=from+i*D,k=dkey(d),xs=by[k]||[],pa={study:0,skills:0,self:0,work:0};for(const x of xs)pa[x.area||'work']+=x.e-x.s;days.push({d,k,pa,ms:xs.reduce((a,x)=>a+x.e-x.s,0)})}
+ const days=[];for(let i=0;i<range;i++){const d=from+i*D,k=dkey(d),xs=by[k]||[],pa={study:0,skills:0,self:0,work:0,worship:0};for(const x of xs)pa[x.area||'work']+=x.e-x.s;days.push({d,k,pa,ms:xs.reduce((a,x)=>a+x.e-x.s,0)})}
  const tot=days.reduce((a,x)=>a+x.ms,0),active=days.filter(x=>x.ms>0).length,best=days.reduce((a,x)=>x.ms>a.ms?x:a,{ms:0});
  const doneR=S.tasks.filter(t=>t.done&&t.doneAt>=from);
  const prevFrom=from-range*D;let prev=0;for(let i=0;i<range;i++){const k=dkey(prevFrom+i*D);prev+=(by[k]||[]).reduce((a,x)=>a+x.e-x.s,0)}
@@ -588,7 +589,7 @@ function renderStats(){
  $('cols').innerHTML=days.map(x=>`<div class="col ${x.k===dkey(n)?'td':''}"><div class="colstack" style="height:${x.ms/mx*100}%">${AREAS.map(([k,,c])=>x.pa[k]?`<span style="height:${x.pa[k]/(x.ms||1)*100}%;background:${c}"></span>`:'').join('')}</div>${x.ms&&(range===7||x.ms===best.ms)?`<em style="bottom:calc(${x.ms/mx*100}% + 4px)">${fH(x.ms)}</em>`:''}</div>`).join('');
  $('xl').innerHTML=days.map((x,i)=>`<span>${range===7?esc(arDay(x.d,{weekday:'short'})):(i%5===0||i===range-1?new Date(x.d).getDate():'')}</span>`).join('');
  $('xl').insertAdjacentHTML('afterend','');$('colsSub').textContent=active?`Active on ${active} of ${range} days`:'No time logged in this range yet';
- const pa={study:0,skills:0,self:0,work:0};for(const d of days)for(const k in d.pa)pa[k]+=d.pa[k];const pmx=Math.max(...Object.values(pa),1);
+ const pa={study:0,skills:0,self:0,work:0,worship:0};for(const d of days)for(const k in d.pa)pa[k]+=d.pa[k];const pmx=Math.max(...Object.values(pa),1);
  $('byArea').innerHTML=AREAS.map(([k,nm,c])=>`<div class="hb"><span><span class="adot" style="background:${c}"></span> ${nm}</span><div class="t"><i style="width:${pa[k]/pmx*100}%;background:${c}"></i></div><b>${fH(pa[k])} · ${tot?Math.round(pa[k]/tot*100):0}%</b></div>`).join('')+'<div style="height:6px"></div>';
  const tg={};for(const d of days)for(const x of (by[d.k]||[])){const g=x.tag||'Untagged';tg[g]=(tg[g]||0)+x.e-x.s}
  const tgs=Object.entries(tg).sort((a,b)=>b[1]-a[1]),tmx=tgs[0]?tgs[0][1]:1;
@@ -692,7 +693,7 @@ function renderGoal(){
 function addGoalTask(t,pri){if(S.sample)clearSample(true);const x={id:uid(),t,area:'work',tag:MT,est:30,pri:pri||3,done:false,doneAt:null,spent:0,run:null,c:now(),u:now()};S.tasks.push(x);if(!activeOf('work'))setActive(x.id);return x}
 
 /* ---------- events ---------- */
-$('form').onsubmit=e=>{e.preventDefault();const t=$('fT').value.trim();if(!t)return;const v={t,area:$('fArea').value,tag:$('fTag').value.trim(),est:Math.max(0,parseInt($('fEst').value)||0),pri:+$('fPr').value,from:$('fFrom').value||'',to:$('fTo').value||''};if(v.from&&v.to)v.est=slotLen(v.from,v.to);
+$('form').onsubmit=e=>{e.preventDefault();const t=$('fT').value.trim();if(!t)return;const v={t,area:$('fArea').value,tag:$('fTag').value.trim(),est:Math.max(0,parseInt($('fEst').value)||0),pri:+$('fPr').value,from:$('fFrom').value||'',to:$('fTo').value||''};if(v.from&&v.to)v.est=slotLen(v.from,v.to);if(!editId&&v.area==='work'&&guessArea(v)==='worship')v.area='worship';
  if(S.sample)clearSample(true);
  if(editId){const x=get(editId);if(x){Object.assign(x,v);touch(x)}cancelEdit()}else{const n={id:uid(),...v,done:false,doneAt:null,spent:0,run:null,c:now(),u:now()};S.tasks.push(n);if(!activeOf(n.area)||activeOf(n.area).id===n.id)setActive(n.id);$('fT').value='';if($('fFrom').value&&$('fTo').value)$('fEst').value=30;$('fFrom').value='';$('fTo').value='';$('fT').focus()}
  commit()};
