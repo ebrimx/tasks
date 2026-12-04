@@ -276,7 +276,7 @@ window.addEventListener('error',function(e){__show((e.message||'error')+' @'+(e.
   <section class="view" id="v-tasks">
    <form class="add" id="form" autocomplete="off">
     <div class="f wide"><label for="fT">Task</label><input id="fT" placeholder="What are you working on?" required maxlength="140"></div>
-    <div class="f ftag"><label for="fTag">Tag</label><input id="fTag" list="tags" placeholder="e.g. Ninja" maxlength="30"><datalist id="tags"></datalist></div>
+    <div class="f ftag"><label for="fTag">Tag</label><input id="fTag" list="tags" maxlength="30"><datalist id="tags"></datalist></div>
     <div class="f"><label for="fFrom">From</label><input id="fFrom" type="time"></div>
     <div class="f"><label for="fTo">To</label><input id="fTo" type="time"></div>
     <div class="f"><label for="fEst">Estimate (min)</label><input id="fEst" type="number" min="0" max="900" step="5" value="30" inputmode="numeric"></div>
