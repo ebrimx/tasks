@@ -236,6 +236,9 @@ table.wk{width:100%;border-collapse:collapse;font-size:14px}
 .mstrip span{font-size:13.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mstrip b{font-weight:600}
 @media(max-width:860px){.gform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gform .btn{grid-column:1/-1}}
 @media(max-width:600px){.gk{grid-template-columns:repeat(2,minmax(0,1fr))}.inc{grid-template-columns:5.6em minmax(0,1fr) auto 36px}}
+form.add{grid-template-columns:minmax(0,1fr) 130px 112px 112px 100px 110px 110px auto}
+.slot{color:var(--blue);font-weight:600}
+@media(max-width:860px){form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add .ftag{grid-column:1/-1}}
 </style>
 <script>
 window.__errs=[];
@@ -273,8 +276,10 @@ window.addEventListener('error',function(e){__show((e.message||'error')+' @'+(e.
   <section class="view" id="v-tasks">
    <form class="add" id="form" autocomplete="off">
     <div class="f wide"><label for="fT">Task</label><input id="fT" placeholder="What are you working on?" required maxlength="140"></div>
-    <div class="f"><label for="fTag">Tag</label><input id="fTag" list="tags" placeholder="e.g. Ninja" maxlength="30"><datalist id="tags"></datalist></div>
-    <div class="f"><label for="fEst">Estimate (min)</label><input id="fEst" type="number" min="0" max="600" step="5" value="30" inputmode="numeric"></div>
+    <div class="f ftag"><label for="fTag">Tag</label><input id="fTag" list="tags" placeholder="e.g. Ninja" maxlength="30"><datalist id="tags"></datalist></div>
+    <div class="f"><label for="fFrom">From</label><input id="fFrom" type="time"></div>
+    <div class="f"><label for="fTo">To</label><input id="fTo" type="time"></div>
+    <div class="f"><label for="fEst">Estimate (min)</label><input id="fEst" type="number" min="0" max="900" step="5" value="30" inputmode="numeric"></div>
     <div class="f"><label for="fArea">Section</label><select id="fArea"><option value="study">Study</option><option value="skills">Courses & Skills</option><option value="self">Mindset & Growth</option><option value="work" selected>Work</option></select></div>
     <div class="f"><label for="fPr">Priority</label><select id="fPr"><option value="3">High</option><option value="2" selected>Medium</option><option value="1">Low</option></select></div>
     <button class="btn pb" id="fBtn" type="submit" style="align-self:end">Add</button>
@@ -434,6 +439,8 @@ const el=t=>(t.spent||0)+(t.run?now()-t.run:0);
 const running=()=>S.tasks.find(t=>t.run);
 const touch=t=>{t.u=now()};
 
+const tmin=x=>{if(!x)return null;const [h,m]=x.split(':').map(Number);const v=h*60+m;return v<360?v+1440:v};
+const slotLen=(a,b)=>{if(!a||!b)return null;const [h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);let d=(h2*60+m2)-(h1*60+m1);if(d<=0)d+=1440;return d};
 /* ---------- persistence + sync ---------- */
 let pushT=null,syncing=false,lastPull=0;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -504,12 +511,12 @@ function activeOf(k){const a=S.aa[k];const t=a&&get(a.id);if(t&&!t.done&&ar(t)==
 function setActive(id){const t=get(id);if(!t)return;S.aa[ar(t)]={id,u:now()}}
 function start(id){const t=get(id);if(!t||t.done)return;for(const x of S.tasks)if(x.run&&ar(x)===ar(t))stop(x);t.run=now();touch(t);setActive(id);commit();setTimeout(beepInit,0)}
 function toggle(id){const t=get(id);if(!t)return;if(t.run){stop(t);commit()}else{setActive(id);start(id)}}
-function sorted(){return S.tasks.map((t,i)=>[t,i]).sort((a,b)=>(a[0].done-b[0].done)||(b[0].pri-a[0].pri)||(a[1]-b[1])).map(x=>x[0])}
+function sorted(){return S.tasks.map((t,i)=>[t,i]).sort((a,b)=>{const x=a[0],y=b[0];if(x.done!==y.done)return x.done-y.done;const tx=tmin(x.from),ty=tmin(y.from);if(tx!=null||ty!=null){if(tx==null)return 1;if(ty==null)return -1;if(tx!==ty)return tx-ty}return (y.pri-x.pri)||(a[1]-b[1])}).map(x=>x[0])}
 function nextOpen(){const o=sorted().filter(t=>!t.done);return o[0]?o[0].id:null}
 function setDone(id,v){const t=get(id);if(!t)return;if(t.run)stop(t);t.done=v;t.doneAt=v?now():null;touch(t);if(!v)setActive(id);commit();if(v){confetti();toast(cheer(),()=>setDone(id,false))}}
 function del(id){const prev=JSON.stringify(S);const t=get(id);if(t&&t.run)stop(t);S.tasks=S.tasks.filter(x=>x.id!==id);S.del[id]=now();if(editId===id)cancelEdit();commit();toast('Task deleted',()=>{S=JSON.parse(prev);delete S.del[id];if(get(id))touch(get(id));commit()})}
-function cancelEdit(){editId=null;$('form').reset();$('fArea').value=area==='all'?'work':area;$('fEst').value=30;$('fPr').value=2;$('fBtn').textContent='Add'}
-function edit(id){const t=get(id);editId=id;$('fArea').value=ar(t);$('fT').value=t.t;$('fTag').value=t.tag||'';$('fEst').value=t.est||0;$('fPr').value=t.pri;$('fBtn').textContent='Save changes';go('tasks');$('fT').focus();$('form').scrollIntoView({behavior:'smooth',block:'center'})}
+function cancelEdit(){editId=null;$('form').reset();$('fFrom').value='';$('fTo').value='';$('fArea').value=area==='all'?'work':area;$('fEst').value=30;$('fPr').value=2;$('fBtn').textContent='Add'}
+function edit(id){const t=get(id);editId=id;$('fArea').value=ar(t);$('fT').value=t.t;$('fTag').value=t.tag||'';$('fEst').value=t.est||0;$('fFrom').value=t.from||'';$('fTo').value=t.to||'';$('fPr').value=t.pri;$('fBtn').textContent='Save changes';go('tasks');$('fT').focus();$('form').scrollIntoView({behavior:'smooth',block:'center'})}
 const CHEERS=['Nice one, Ebrahim','Done. On to the next','That is how it is done','Crushing it today','One more down','Clean work'];
 const cheer=()=>CHEERS[Math.floor(Math.random()*CHEERS.length)];
 function toast(msg,fn){$('tmsg').textContent=msg;undo=fn;$('tundo').hidden=!fn;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),4500)}
@@ -538,7 +545,7 @@ function row(t){const ms=el(t),est=(t.est||0)*M,pct=est?Math.min(100,ms/est*100)
  return `<li class="tk ${t.done?'done':''} ${activeOf(ar(t))&&activeOf(ar(t)).id===t.id&&!t.done?'act':''}" data-id="${esc(t.id)}">
  <button class="ck" data-a="ck" aria-label="${t.done?'Mark not done':'Mark done'}">${ic.ck}</button>
  <div><button class="fb" data-a="focus" aria-label="Select task"><div class="tt">${esc(t.t)}</div>
- <div class="meta"><span class="adot" style="background:${AC[ar(t)]}"></span><span>${AN[ar(t)]}</span><span class="pr p${t.pri}"></span>${t.tag?'<span>'+esc(t.tag)+'</span>':''}<span>${t.est?'est. '+fM(t.est):'no estimate'}</span></div></button></div>
+ <div class="meta"><span class="adot" style="background:${AC[ar(t)]}"></span><span>${AN[ar(t)]}</span><span class="pr p${t.pri}"></span>${t.from?`<span class="slot">${esc(t.from)}${t.to?'–'+esc(t.to):''}</span>`:''}${t.tag?'<span>'+esc(t.tag)+'</span>':''}<span>${t.est?'est. '+fM(t.est):'no estimate'}</span></div></button></div>
  <div><div class="tm ${over?'over':''}" data-tm="${esc(t.id)}">${fmt(ms)}</div>${est?`<div class="mini"><i class="${over?'over':''}" data-bar="${esc(t.id)}" style="width:${pct}%"></i></div>`:''}</div>
  <div class="acts">${t.done?'':`<button class="ib ${t.run?'run':''}" data-a="play" aria-label="${t.run?'Pause':'Start'}">${t.run?ic.pause:ic.play}</button>`}<button class="ib ghost" data-a="edit" aria-label="Edit">${ic.edit}</button><button class="ib ghost" data-a="del" aria-label="Delete">${ic.del}</button></div></li>`}
 
@@ -622,10 +629,12 @@ function render(){
  renderStrip();if(view==='tasks'){renderSW();renderTasks()}else if(view==='goal')renderGoal();else if(view==='days')renderDays();else if(view==='stats')renderStats();else renderSet();
  tick();
 }
+const REM=new Set();
 function tick(){
  if(view==='tasks')for(const [k] of AREAS){const t=activeOf(k),te=document.querySelector(`[data-sw-t="${k}"]`);if(!te)continue;const ss=document.querySelector(`[data-sw-s="${k}"]`),rg=document.querySelector(`[data-ring="${k}"]`),at=document.querySelector(`[data-at="${k}"]`);
   if(t){const ms=el(t),est=(t.est||0)*M,over=est&&ms>est;te.textContent=fmt(ms);ss.textContent=est?(over?'+'+fH(ms-est)+' over':fH(est-ms)+' left'):'';rg.style.strokeDashoffset=est?C*(1-Math.min(1,ms/est)):C*(1-(ms/M%60)/60);rg.classList.toggle('over',!!over)}else{te.textContent='00:00';ss.textContent='';rg.style.strokeDashoffset=C}
   if(at&&t&&t.run)at.textContent='Today '+fH(areaToday(k))}
+ {const d=new Date(),hhmm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),k=dkey(d.getTime());for(const t of S.tasks)if(!t.done&&!t.run&&t.from===hhmm&&!REM.has(t.id+k)){REM.add(t.id+k);beep();toast('Time to start: '+t.t.slice(0,40),null)}}
  for(const t of S.tasks)if(t.run){const est=(t.est||0)*M;if(est&&el(t)>est&&!t.alerted){t.alerted=true;beep();toast('Time is up for "'+t.t.slice(0,30)+'"',null)}}
  if(view==='tasks'||view==='goal')for(const t of S.tasks)if(t.run){const n=document.querySelector(`[data-tm="${t.id}"]`);if(!n)continue;const ms=el(t),est=(t.est||0)*M;n.textContent=fmt(ms);n.classList.toggle('over',!!(est&&ms>est));const b=document.querySelector(`[data-bar="${t.id}"]`);if(b){b.style.width=Math.min(100,ms/est*100)+'%';b.classList.toggle('over',ms>est)}}
  const n=now(),td=dkey(n),L=segs();let foc=0;for(const x of L){const s=Math.max(x.s,dstart(n));if(x.e>s)foc+=x.e-s}
@@ -683,11 +692,12 @@ function renderGoal(){
 function addGoalTask(t,pri){if(S.sample)clearSample(true);const x={id:uid(),t,area:'work',tag:MT,est:30,pri:pri||3,done:false,doneAt:null,spent:0,run:null,c:now(),u:now()};S.tasks.push(x);if(!activeOf('work'))setActive(x.id);return x}
 
 /* ---------- events ---------- */
-$('form').onsubmit=e=>{e.preventDefault();const t=$('fT').value.trim();if(!t)return;const v={t,area:$('fArea').value,tag:$('fTag').value.trim(),est:Math.max(0,parseInt($('fEst').value)||0),pri:+$('fPr').value};
+$('form').onsubmit=e=>{e.preventDefault();const t=$('fT').value.trim();if(!t)return;const v={t,area:$('fArea').value,tag:$('fTag').value.trim(),est:Math.max(0,parseInt($('fEst').value)||0),pri:+$('fPr').value,from:$('fFrom').value||'',to:$('fTo').value||''};if(v.from&&v.to)v.est=slotLen(v.from,v.to);
  if(S.sample)clearSample(true);
- if(editId){const x=get(editId);if(x){Object.assign(x,v);touch(x)}cancelEdit()}else{const n={id:uid(),...v,done:false,doneAt:null,spent:0,run:null,c:now(),u:now()};S.tasks.push(n);if(!activeOf(n.area)||activeOf(n.area).id===n.id)setActive(n.id);$('fT').value='';$('fT').focus()}
+ if(editId){const x=get(editId);if(x){Object.assign(x,v);touch(x)}cancelEdit()}else{const n={id:uid(),...v,done:false,doneAt:null,spent:0,run:null,c:now(),u:now()};S.tasks.push(n);if(!activeOf(n.area)||activeOf(n.area).id===n.id)setActive(n.id);$('fT').value='';if($('fFrom').value&&$('fTo').value)$('fEst').value=30;$('fFrom').value='';$('fTo').value='';$('fT').focus()}
  commit()};
 function clearSample(silent){const prev=JSON.stringify(S);S={v:2,tasks:[],log:[],del:{},aa:{},name:S.name,nu:S.nu||0,goal:S.goal};if(!silent){commit();toast('Examples cleared. Let us go',()=>{S=JSON.parse(prev);commit()})}}
+{const upd=()=>{const l=slotLen($('fFrom').value,$('fTo').value);if(l)$('fEst').value=l};$('fFrom').addEventListener('change',upd);$('fTo').addEventListener('change',upd)}
 $('clearSample').onclick=()=>clearSample(false);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
 $('ftabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;for(const x of $('ftabs').children)x.setAttribute('aria-pressed',x===b);render()};
